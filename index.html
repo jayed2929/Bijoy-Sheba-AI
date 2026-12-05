@@ -14,3 +14,26 @@
 @media(max-width:700px){.login-view{padding:14px;align-items:start}.login-shell{display:flex;flex-direction:column;gap:10px}.login-promo{padding:8px;width:100%}.login-promo h1{font-size:28px;margin:15px 0 8px}.login-promo>p{font-size:12px;margin:0}.promo-points{display:none}.login-card{width:100%;padding:19px;border-radius:19px}.role-picker{grid-template-columns:1fr}.role-option{display:flex;justify-content:flex-start;text-align:left;padding:9px 12px}.role-option small{text-align:left}.app-layout{display:block;padding:0 13px;margin:15px auto 80px}.side-nav{display:none}.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 3px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -5px 18px #173b350a}.bottom-nav button{border:0;background:transparent;color:#69807b;display:grid;justify-items:center;gap:1px;padding:4px 5px;max-width:20%;font-size:16px}.bottom-nav button.active{color:var(--green);font-weight:800}.bottom-nav small{font-size:9px}.header-inner{padding:9px 12px}.brand-mark{width:37px;height:37px;border-radius:12px}.brand-copy strong{font-size:14px}.brand-copy small{font-size:9px}.user-chip{padding:5px 7px;font-size:10px}.user-chip #userRole{display:none}.header-btn{padding:7px 8px;font-size:10px}.page-title-row{align-items:flex-start;flex-direction:column;gap:6px}.page-title-row h1{font-size:21px}.welcome-card{padding:19px;min-height:0}.welcome-card h2{font-size:20px}.service-grid{grid-template-columns:repeat(2,1fr);gap:8px}.service-card{padding:12px;min-height:125px}.split-grid,.queue-layout,.doctor-grid,.doctor-list,.donor-list,.ambulance-list,.feature-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.queue-summary{gap:7px}.stat-card{padding:10px}.stat-card strong{font-size:18px}.queue-row{grid-template-columns:34px minmax(0,1fr)}.queue-actions{grid-column:2;justify-content:flex-start}.site-footer{padding:0 13px;display:block}.site-footer>div+div{margin-top:5px}.modal{padding:18px}.demo-buttons button{font-size:10px}}
 </style>
 </head>
+<body>
+<div class="demo-ribbon">হ্যাকাথন ফ্রন্টএন্ড ডেমো · সব রোগী, ডাক্তার, ফি, রিপোর্ট, AI ফলাফল ও সেবা-তথ্য কাল্পনিক</div>
+<section id="loginView" class="login-view">
+  <div class="login-shell">
+    <div class="login-promo">
+      <div class="brand"><span class="brand-mark">✚</span><span class="brand-copy"><strong>Bijoy Sheba AI</strong><small>রাউজান থেকে বিশেষজ্ঞ চিকিৎসা</small></span></div>
+      <h1>গ্রামে বসেই<br><span>বিশেষজ্ঞ চিকিৎসা</span></h1>
+      <p>বিশেষজ্ঞ চিকিৎসার জন্য চট্টগ্রাম বা ঢাকায় বারবার যাতায়াতের চাপ কমাতে — রাউজান থেকেই নিজের ফোনে অথবা স্থানীয় স্বাস্থ্য সহায়তাকারীর সাহায্যে উপযুক্ত দূরবর্তী পরামর্শ খুঁজুন।</p>
+      <div class="promo-points"><div class="promo-point"><span>✓</span> সহজ বাংলায় ডাক্তার খোঁজা ও সিরিয়াল</div><div class="promo-point"><span>✓</span> রিপোর্ট ও স্বাস্থ্য রেকর্ড এক জায়গায়</div><div class="promo-point"><span>✓</span> রোগী, ডাক্তার ও সহায়তাকারীর সংযুক্ত কাজ</div></div>
+    </div>
+    <div class="login-card">
+      <h2>আপনার অ্যাকাউন্টে প্রবেশ করুন</h2><p>আপনি কীভাবে Bijoy Sheba AI ব্যবহার করবেন?</p>
+      <div class="login-slogan">“গ্রামে বসেই বিশেষজ্ঞ চিকিৎসা · সব সমাধান একসাথে”</div>
+      <div class="role-picker" role="group" aria-label="অ্যাকাউন্টের ধরন">
+        <button class="role-option active" data-role="patient" type="button"><span class="role-icon">🧑</span><span><strong>আমি রোগী</strong><small>সেবা নিতে চাই</small></span></button>
+        <button class="role-option" data-role="doctor" type="button"><span class="role-icon">🩺</span><span><strong>আমি ডাক্তার</strong><small>রোগী দেখতে চাই</small></span></button>
+        <button class="role-option" data-role="assistant" type="button"><span class="role-icon">🤝</span><span><strong>আমি সহায়তাকারী</strong><small>রোগীকে সাহায্য করি</small></span></button>
+      </div>
+      <form id="loginForm" class="login-form"><div class="field"><label for="loginName">আপনার নাম</label><input id="loginName" class="form-control" required placeholder="যেমন: মোঃ রহিম"></div><div class="field"><label for="loginPhone">মোবাইল নম্বর</label><input id="loginPhone" class="form-control" required inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX"></div><button class="button button-primary button-block" type="submit">প্রবেশ করুন →</button></form>
+      <div class="demo-access"><small>রাউজান পাইলট ডেমো দেখতে</small><div class="demo-buttons"><button data-demo-login="patient" type="button">রোগী</button><button data-demo-login="doctor" type="button">ডাক্তার</button><button data-demo-login="assistant" type="button">সহায়তাকারী</button></div></div>
+      <div class="privacy-note">এটি শুধু ফ্রন্টএন্ড ডেমো। OTP, বাস্তব লগইন, AI ইঞ্জিন, সার্ভার বা পেমেন্ট সংযুক্ত নয়। বাস্তব রোগীর রিপোর্ট আপলোড করবেন না।</div><div class="login-foot">© ২০২৬ Bijoy Sheba AI · Raozan Upazila Pilot</div>
+    </div>
+  </div>
