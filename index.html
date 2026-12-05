@@ -1,0 +1,2010 @@
+<!doctype html>
+<html lang="bn">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#087f72" />
+  <meta name="description" content="Bijoy Sheba AI — রোগী ও চিকিৎসকের জন্য এক জায়গায় স্বাস্থ্যসেবা।" />
+  <title>Bijoy Sheba AI — সব সমাধান একসাথে</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --green: #087f72;
+      --green-dark: #075e56;
+      --green-pale: #e8f6f2;
+      --ink: #183532;
+      --muted: #69807b;
+      --line: #e3eeea;
+      --bg: #f4f8f6;
+      --white: #fff;
+      --orange: #f29a48;
+      --red: #d94c57;
+      --blue: #3976b8;
+      --shadow: 0 14px 38px rgba(24, 71, 62, .09);
+      --radius: 20px
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+      font-size: 15px;
+      line-height: 1.55
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid rgba(8, 127, 114, .25);
+      outline-offset: 2px
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    .demo-ribbon {
+      background: #fff5e8;
+      color: #87501f;
+      text-align: center;
+      padding: 7px 12px;
+      font-size: 12px;
+      border-bottom: 1px solid #f4dfc5
+    }
+
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: auto;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: inherit;
+      text-decoration: none
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #0a9886, #075e56);
+      color: #fff;
+      font-size: 24px;
+      box-shadow: 0 8px 18px rgba(8, 127, 114, .2)
+    }
+
+    .brand-copy {
+      display: grid;
+      line-height: 1.3
+    }
+
+    .brand-copy strong {
+      font-size: 17px;
+      letter-spacing: -.3px
+    }
+
+    .brand-copy small {
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .user-chip,
+    .header-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 13px;
+      padding: 9px 12px;
+      color: var(--ink);
+      font-size: 13px
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px
+    }
+
+    .avatar {
+      width: 29px;
+      height: 29px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green-pale);
+      color: var(--green);
+      font-weight: 800
+    }
+
+    .header-btn {
+      position: relative
+    }
+
+    .notif-dot {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: var(--red);
+      border: 2px solid white;
+      border-radius: 50%;
+      top: 5px;
+      right: 6px
+    }
+
+    .app-layout {
+      max-width: 1180px;
+      margin: 24px auto 70px;
+      padding: 0 22px;
+      display: grid;
+      grid-template-columns: 225px minmax(0, 1fr);
+      gap: 22px
+    }
+
+    .side-nav {
+      align-self: start;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 13px;
+      position: sticky;
+      top: 84px
+    }
+
+    .nav-label {
+      font-size: 11px;
+      color: #95a9a3;
+      padding: 10px 10px 6px
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: #58736d;
+      padding: 12px;
+      border-radius: 13px;
+      font-size: 14px;
+      margin: 2px 0
+    }
+
+    .nav-item .nav-icon {
+      width: 24px;
+      text-align: center;
+      font-size: 18px
+    }
+
+    .nav-item.active {
+      background: var(--green-pale);
+      color: var(--green-dark);
+      font-weight: 700
+    }
+
+    .nav-item:hover {
+      background: #f2f8f5
+    }
+
+    .nav-separator {
+      height: 1px;
+      background: var(--line);
+      margin: 9px 5px
+    }
+
+    .side-help {
+      background: #f6fbf8;
+      border-radius: 15px;
+      padding: 13px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .side-help strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 4px
+    }
+
+    .content {
+      min-width: 0
+    }
+
+    .page-title-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 0 18px
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .2px
+    }
+
+    .page-title-row h1 {
+      font-size: 25px;
+      line-height: 1.3;
+      margin: 4px 0 5px;
+      letter-spacing: -.6px
+    }
+
+    .page-title-row p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .soft-pill,
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      background: var(--green-pale);
+      color: var(--green-dark)
+    }
+
+    .status-pill.waiting {
+      background: #fff4df;
+      color: #93611c
+    }
+
+    .status-pill.ready {
+      background: #e6f0ff;
+      color: #285c9b
+    }
+
+    .status-pill.done {
+      background: #edf0ef;
+      color: #65736f
+    }
+
+    .status-pill.consulting {
+      background: #e8f6f2;
+      color: #087f72
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 6px 22px rgba(34, 78, 68, .035)
+    }
+
+    .welcome-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(115deg, #087f72, #075e56);
+      color: #fff;
+      padding: 25px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 176px
+    }
+
+    .welcome-card:after {
+      content: '✚';
+      position: absolute;
+      right: 34px;
+      top: -28px;
+      font-size: 170px;
+      color: rgba(255, 255, 255, .07);
+      font-weight: 800
+    }
+
+    .welcome-card h2 {
+      font-size: 23px;
+      line-height: 1.4;
+      margin: 3px 0 7px;
+      position: relative;
+      z-index: 1
+    }
+
+    .welcome-card p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .83);
+      margin: 0 0 15px;
+      max-width: 490px;
+      position: relative;
+      z-index: 1
+    }
+
+    .welcome-card .button {
+      position: relative;
+      z-index: 1
+    }
+
+    .welcome-badge {
+      font-size: 12px;
+      color: #d9f5ed;
+      position: relative;
+      z-index: 1
+    }
+
+    .button {
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: .18s;
+      white-space: nowrap
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      filter: brightness(.98)
+    }
+
+    .button-primary {
+      background: var(--green);
+      color: #fff
+    }
+
+    .button-white {
+      background: #fff;
+      color: var(--green-dark)
+    }
+
+    .button-outline {
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--ink)
+    }
+
+    .button-danger {
+      background: #fff1f1;
+      color: #b83c48
+    }
+
+    .button-small {
+      padding: 8px 11px;
+      font-size: 12px
+    }
+
+    .button-block {
+      width: 100%
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 17px 0
+    }
+
+    .service-card {
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      text-align: left;
+      min-height: 147px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: .2s;
+      cursor: pointer
+    }
+
+    .service-card:hover {
+      border-color: #9bd7c9;
+      box-shadow: var(--shadow);
+      transform: translateY(-2px)
+    }
+
+    .service-icon {
+      width: 39px;
+      height: 39px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      background: var(--green-pale);
+      color: var(--green)
+    }
+
+    .service-card:nth-child(2) .service-icon {
+      background: #fff0ee;
+      color: #d45559
+    }
+
+    .service-card:nth-child(3) .service-icon {
+      background: #fff5e9;
+      color: #c17a2e
+    }
+
+    .service-card:nth-child(4) .service-icon {
+      background: #edf3ff;
+      color: #3976b8
+    }
+
+    .service-card strong {
+      font-size: 14px
+    }
+
+    .service-card p {
+      font-size: 11px;
+      line-height: 1.5;
+      margin: 2px 0 0;
+      color: var(--muted)
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 25px 0 12px
+    }
+
+    .section-head h2 {
+      font-size: 17px;
+      margin: 0
+    }
+
+    .section-head p {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 2px 0 0
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 14px
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px
+    }
+
+    .panel h3 {
+      font-size: 15px;
+      margin: 0 0 5px
+    }
+
+    .panel-sub {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 0 0 14px
+    }
+
+    .empty-inline {
+      background: #f7faf8;
+      border: 1px dashed #d5e5de;
+      color: var(--muted);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      font-size: 12px
+    }
+
+    .appointment-mini {
+      padding: 12px 0;
+      border-bottom: 1px solid #edf2ef;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px
+    }
+
+    .appointment-mini:last-child {
+      border: 0;
+      padding-bottom: 0
+    }
+
+    .appointment-mini strong {
+      font-size: 13px;
+      display: block
+    }
+
+    .appointment-mini small {
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .upload-box {
+      border: 1.5px dashed #a9cfc2;
+      border-radius: 15px;
+      background: #f8fcfa;
+      padding: 18px;
+      text-align: center
+    }
+
+    .upload-box .upload-symbol {
+      font-size: 25px;
+      color: var(--green)
+    }
+
+    .upload-box strong {
+      display: block;
+      font-size: 13px;
+      margin: 4px 0
+    }
+
+    .upload-box p {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 3px 0 12px
+    }
+
+    .file-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none
+    }
+
+    .file-list {
+      margin-top: 12px
+    }
+
+    .file-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 0;
+      border-bottom: 1px solid #edf2ef;
+      font-size: 12px
+    }
+
+    .file-row:last-child {
+      border-bottom: 0
+    }
+
+    .file-type {
+      width: 32px;
+      height: 34px;
+      border-radius: 8px;
+      background: #fff0ef;
+      color: #bb5454;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 10px
+    }
+
+    .file-row .file-meta {
+      flex: 1;
+      min-width: 0
+    }
+
+    .file-row .file-meta strong {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .file-row .file-meta small {
+      color: var(--muted);
+      font-size: 10px
+    }
+
+    .text-link {
+      border: 0;
+      background: none;
+      color: var(--green);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px
+    }
+
+    .notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: #fff6e9;
+      color: #805b2c;
+      font-size: 11px;
+      margin-top: 14px
+    }
+
+    .notice b {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 2px
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 14px 0
+    }
+
+    .search-input,
+    .form-control {
+      border: 1px solid #dce9e4;
+      border-radius: 12px;
+      padding: 11px 12px;
+      background: #fff;
+      color: var(--ink);
+      width: 100%;
+      font-size: 13px
+    }
+
+    .search-input {
+      max-width: 360px
+    }
+
+    .form-control:focus,
+    .search-input:focus {
+      border-color: #75bfae;
+      outline: 3px solid rgba(8, 127, 114, .1)
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 11px;
+      color: #60756f
+    }
+
+    .chip.active {
+      background: var(--green-pale);
+      border-color: #c4e7dc;
+      color: var(--green-dark);
+      font-weight: 700
+    }
+
+    .doctor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px
+    }
+
+    .doctor-card {
+      padding: 16px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      display: flex;
+      gap: 13px
+    }
+
+    .doctor-avatar {
+      width: 52px;
+      height: 52px;
+      flex: 0 0 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: #eaf5f1;
+      color: var(--green);
+      font-size: 22px;
+      font-weight: 800
+    }
+
+    .doctor-info {
+      min-width: 0;
+      flex: 1
+    }
+
+    .doctor-info h3 {
+      margin: 0 0 2px;
+      font-size: 14px
+    }
+
+    .doctor-info p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .doctor-meta {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin: 8px 0 10px
+    }
+
+    .doctor-meta span {
+      font-size: 10px;
+      background: #f4f8f6;
+      color: #60756f;
+      border-radius: 7px;
+      padding: 4px 7px
+    }
+
+    .doctor-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px
+    }
+
+    .fee {
+      font-weight: 800;
+      color: var(--green-dark);
+      font-size: 13px
+    }
+
+    .result-count {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px
+    }
+
+    .field {
+      display: grid;
+      gap: 6px
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #405e57
+    }
+
+    .field small {
+      font-weight: 400;
+      color: var(--muted)
+    }
+
+    .field.full {
+      grid-column: 1/-1
+    }
+
+    .field textarea {
+      min-height: 84px;
+      resize: vertical
+    }
+
+    .field select {
+      appearance: auto
+    }
+
+    .blood-search-card {
+      padding: 19px;
+      background: linear-gradient(115deg, #fff, #fff8f8);
+      border: 1px solid #f4dede
+    }
+
+    .blood-search-card h2 {
+      margin: 0 0 4px;
+      font-size: 18px
+    }
+
+    .blood-search-card>p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .donor-list,
+    .ambulance-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 15px
+    }
+
+    .donor-card,
+    .ambulance-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 15px
+    }
+
+    .donor-top,
+    .ambulance-top {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .blood-drop {
+      width: 43px;
+      height: 43px;
+      border-radius: 14px;
+      background: #fff0f0;
+      color: #c4414d;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px
+    }
+
+    .donor-card h3,
+    .ambulance-card h3 {
+      font-size: 14px;
+      margin: 0
+    }
+
+    .donor-card p,
+    .ambulance-card p {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 2px 0
+    }
+
+    .donor-details,
+    .ambulance-details {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+      font-size: 11px;
+      color: #526e66
+    }
+
+    .ambulance-symbol {
+      width: 45px;
+      height: 45px;
+      border-radius: 14px;
+      background: #fff4e8;
+      color: #bd762d;
+      display: grid;
+      place-items: center;
+      font-size: 23px
+    }
+
+    .rate {
+      font-size: 17px;
+      color: var(--green-dark);
+      font-weight: 800
+    }
+
+    .rate small {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 500
+    }
+
+    .phone-box {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #f5f8f6;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .5px
+    }
+
+    .queue-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px
+    }
+
+    .stat-card {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #fff
+    }
+
+    .stat-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .stat-card strong {
+      font-size: 23px;
+      color: var(--green-dark)
+    }
+
+    .queue-layout {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 14px
+    }
+
+    .queue-row {
+      padding: 12px 0;
+      border-bottom: 1px solid #edf2ef;
+      display: grid;
+      grid-template-columns: 35px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center
+    }
+
+    .queue-row:last-child {
+      border-bottom: 0
+    }
+
+    .serial {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: #f0f6f3;
+      color: var(--green-dark);
+      font-weight: 800;
+      font-size: 12px
+    }
+
+    .queue-row strong {
+      display: block;
+      font-size: 12px
+    }
+
+    .queue-row small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px
+    }
+
+    .queue-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end
+    }
+
+    .patient-detail {
+      background: #f6faf8;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px;
+      margin-top: 12px
+    }
+
+    .patient-detail h4 {
+      font-size: 13px;
+      margin: 0 0 7px
+    }
+
+    .patient-detail p {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 4px 0
+    }
+
+    .notification-item {
+      display: flex;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid #edf2ef
+    }
+
+    .notification-item:last-child {
+      border: 0
+    }
+
+    .notification-icon {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      border-radius: 11px;
+      background: #edf7f3;
+      color: var(--green);
+      display: grid;
+      place-items: center
+    }
+
+    .notification-item strong {
+      font-size: 12px;
+      display: block
+    }
+
+    .notification-item p {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 2px 0
+    }
+
+    .notification-item small {
+      font-size: 10px;
+      color: #92a39d
+    }
+
+    .warning-box {
+      background: #fff7eb;
+      border: 1px solid #f4e2c6;
+      border-radius: 13px;
+      padding: 12px;
+      color: #815f35;
+      font-size: 11px;
+      margin: 14px 0
+    }
+
+    .bottom-nav {
+      display: none
+    }
+
+    .site-footer {
+      max-width: 1180px;
+      margin: 35px auto 24px;
+      padding: 18px 22px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 39, 35, .48);
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      padding: 16px
+    }
+
+    .modal {
+      width: min(540px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      background: #fff;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .22);
+      position: relative
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 14px;
+      top: 12px;
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 10px;
+      background: #f0f5f2;
+      color: #4e6861;
+      font-size: 20px
+    }
+
+    .modal h2 {
+      font-size: 19px;
+      margin: 0 36px 5px 0
+    }
+
+    .modal-intro {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 17px
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 9px;
+      margin-top: 17px
+    }
+
+    .modal-actions>* {
+      flex: 1
+    }
+
+    .payment-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f4faf7;
+      border: 1px solid #dcefe7;
+      padding: 13px;
+      border-radius: 13px;
+      margin: 14px 0
+    }
+
+    .payment-total strong {
+      font-size: 18px;
+      color: var(--green-dark)
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 25px;
+      transform: translate(-50%, 20px);
+      background: #183d36;
+      color: #fff;
+      padding: 11px 17px;
+      border-radius: 12px;
+      font-size: 12px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s;
+      z-index: 90;
+      max-width: calc(100% - 30px);
+      text-align: center
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0)
+    }
+
+    .login-view {
+      min-height: 100vh;
+      background: radial-gradient(circle at 12% 12%, #daf2e8 0, transparent 32%), linear-gradient(135deg, #f2f8f5, #eaf5f1);
+      display: grid;
+      place-items: center;
+      padding: 25px
+    }
+
+    .login-shell {
+      width: min(100%, 990px);
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      gap: 28px;
+      align-items: center
+    }
+
+    .login-promo {
+      padding: 20px 18px
+    }
+
+    .login-promo .brand-mark {
+      width: 56px;
+      height: 56px;
+      font-size: 29px;
+      border-radius: 18px
+    }
+
+    .login-promo h1 {
+      font-size: 38px;
+      line-height: 1.25;
+      letter-spacing: -1px;
+      margin: 32px 0 12px;
+      color: #16463e
+    }
+
+    .login-promo h1 span {
+      color: var(--green)
+    }
+
+    .login-promo>p {
+      color: #627c73;
+      max-width: 440px;
+      font-size: 15px
+    }
+
+    .promo-points {
+      display: grid;
+      gap: 11px;
+      margin-top: 26px;
+      color: #46645b;
+      font-size: 13px
+    }
+
+    .promo-point {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .promo-point span {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: #d9f0e6;
+      color: var(--green);
+      font-weight: 800
+    }
+
+    .login-card {
+      background: #fff;
+      border: 1px solid #e0eee7;
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 20px 65px rgba(27, 88, 72, .12)
+    }
+
+    .login-card h2 {
+      font-size: 21px;
+      margin: 0 0 4px
+    }
+
+    .login-card>p {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 0 0 19px
+    }
+
+    .role-picker {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin: 12px 0 18px
+    }
+
+    .role-option {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fff;
+      color: #58736d;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .role-option.active {
+      border-color: #81c5b3;
+      background: #eff9f5;
+      color: var(--green-dark);
+      box-shadow: inset 0 0 0 1px #b9e3d5
+    }
+
+    .role-option .role-icon {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: #f0f6f3;
+      font-size: 18px
+    }
+
+    .role-option strong {
+      font-size: 12px;
+      display: block
+    }
+
+    .role-option small {
+      font-size: 10px;
+      color: var(--muted)
+    }
+
+    .login-form {
+      display: grid;
+      gap: 12px
+    }
+
+    .login-form .field label {
+      font-size: 12px
+    }
+
+    .login-form .form-control {
+      height: 47px
+    }
+
+    .login-slogan {
+      padding: 12px;
+      background: #f2faf6;
+      color: var(--green-dark);
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 16px;
+      margin: 12px 0 14px
+    }
+
+    .demo-access {
+      margin-top: 15px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line)
+    }
+
+    .demo-access>small {
+      font-size: 10px;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 8px
+    }
+
+    .demo-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px
+    }
+
+    .demo-buttons button {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 10px;
+      padding: 9px;
+      font-size: 11px;
+      color: #536c65
+    }
+
+    .login-foot {
+      font-size: 10px;
+      color: #879a93;
+      text-align: center;
+      margin-top: 14px
+    }
+
+    .privacy-note {
+      font-size: 10px;
+      color: #7d938a;
+      margin-top: 13px;
+      line-height: 1.55
+    }
+
+    .mobile-brand {
+      display: none
+    }
+
+    @media(max-width:900px) {
+      .app-layout {
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 15px
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .split-grid,
+      .queue-layout {
+        grid-template-columns: 1fr
+      }
+
+      .login-shell {
+        grid-template-columns: 1fr 410px;
+        gap: 10px
+      }
+
+      .login-promo h1 {
+        font-size: 32px
+      }
+    }
+
+    @media(max-width:650px) {
+      body {
+        font-size: 14px
+      }
+
+      .demo-ribbon {
+        font-size: 10px
+      }
+
+      .header-inner {
+        padding: 10px 14px
+      }
+
+      .brand-mark {
+        width: 39px;
+        height: 39px;
+        font-size: 21px;
+        border-radius: 13px
+      }
+
+      .brand-copy strong {
+        font-size: 15px
+      }
+
+      .brand-copy small {
+        font-size: 10px
+      }
+
+      .header-actions {
+        gap: 6px
+      }
+
+      .user-chip {
+        padding: 6px 8px;
+        font-size: 11px
+      }
+
+      .header-btn {
+        padding: 8px 9px;
+        font-size: 11px
+      }
+
+      .user-chip .avatar {
+        width: 25px;
+        height: 25px
+      }
+
+      .app-layout {
+        display: block;
+        margin: 16px auto 88px;
+        padding: 0 13px
+      }
+
+      .side-nav {
+        display: none
+      }
+
+      .page-title-row {
+        align-items: flex-start
+      }
+
+      .page-title-row h1 {
+        font-size: 21px
+      }
+
+      .page-title-row p {
+        font-size: 11px
+      }
+
+      .welcome-card {
+        padding: 19px;
+        min-height: 165px
+      }
+
+      .welcome-card h2 {
+        font-size: 20px
+      }
+
+      .welcome-card p {
+        font-size: 11px;
+        max-width: 300px
+      }
+
+      .welcome-card:after {
+        right: -10px;
+        font-size: 120px
+      }
+
+      .service-grid {
+        gap: 9px;
+        margin: 12px 0
+      }
+
+      .service-card {
+        padding: 13px;
+        min-height: 136px;
+        gap: 7px
+      }
+
+      .service-card strong {
+        font-size: 12px
+      }
+
+      .service-card p {
+        font-size: 10px
+      }
+
+      .service-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 18px
+      }
+
+      .section-head {
+        margin: 21px 0 10px
+      }
+
+      .section-head h2 {
+        font-size: 15px
+      }
+
+      .panel {
+        padding: 14px
+      }
+
+      .doctor-grid,
+      .donor-list,
+      .ambulance-list {
+        grid-template-columns: 1fr
+      }
+
+      .doctor-card {
+        padding: 13px
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr
+      }
+
+      .field.full {
+        grid-column: auto
+      }
+
+      .queue-summary {
+        gap: 7px
+      }
+
+      .stat-card {
+        padding: 10px
+      }
+
+      .stat-card strong {
+        font-size: 20px
+      }
+
+      .queue-row {
+        grid-template-columns: 32px minmax(0, 1fr)
+      }
+
+      .queue-actions {
+        grid-column: 2;
+        justify-content: flex-start
+      }
+
+      .site-footer {
+        display: block;
+        padding: 16px 14px;
+        margin-bottom: 80px
+      }
+
+      .site-footer p {
+        margin: 9px 0
+      }
+
+      .bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 30;
+        background: rgba(255, 255, 255, .97);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--line);
+        padding: 6px 5px calc(6px + env(safe-area-inset-bottom))
+      }
+
+      .bottom-nav button {
+        border: 0;
+        background: transparent;
+        color: #82948e;
+        display: grid;
+        justify-items: center;
+        gap: 2px;
+        padding: 5px 1px;
+        font-size: 17px
+      }
+
+      .bottom-nav button small {
+        font-size: 9px
+      }
+
+      .bottom-nav button.active {
+        color: var(--green);
+        font-weight: 800
+      }
+
+      .login-view {
+        padding: 14px;
+        align-items: start
+      }
+
+      .login-shell {
+        display: flex;
+        flex-direction: column;
+        gap: 10px
+      }
+
+      .login-promo {
+        padding: 10px 8px 0;
+        width: 100%
+      }
+
+      .login-promo .brand-mark {
+        width: 45px;
+        height: 45px;
+        font-size: 24px;
+        border-radius: 14px
+      }
+
+      .login-promo h1 {
+        font-size: 27px;
+        margin: 15px 0 5px
+      }
+
+      .login-promo>p {
+        font-size: 11px;
+        margin: 5px 0
+      }
+
+      .promo-points {
+        display: none
+      }
+
+      .login-card {
+        width: 100%;
+        padding: 20px;
+        border-radius: 20px
+      }
+
+      .login-card h2 {
+        font-size: 19px
+      }
+
+      .login-slogan {
+        font-size: 14px;
+        padding: 9px;
+        margin: 9px 0 12px
+      }
+
+      .modal {
+        padding: 21px 17px;
+        border-radius: 19px
+      }
+
+      .modal h2 {
+        font-size: 17px
+      }
+
+      .modal-actions {
+        flex-direction: column
+      }
+
+      .soft-pill {
+        font-size: 10px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="demo-ribbon">ডেমো প্রোটোটাইপ · ডাক্তার, রক্তদাতা, অ্যাম্বুলেন্স, পেমেন্ট ও নোটিফিকেশনের তথ্য নমুনা</div>
+
+  <section id="loginView" class="login-view">
+    <div class="login-shell">
+      <div class="login-promo">
+        <div class="brand"><span class="brand-mark">✚</span><span class="brand-copy"><strong>Bijoy Sheba
+              AI</strong><small>সবার জন্য সহজ স্বাস্থ্যসেবা</small></span></div>
+        <h1>স্বাস্থ্যসেবা হোক<br><span>সবার হাতের কাছে</span></h1>
+        <p>রোগী ও চিকিৎসকের জন্য এক জায়গায়—ডাক্তার, রিপোর্ট, রক্তদাতা ও অ্যাম্বুলেন্স খুঁজে নিন সহজ বাংলায়।</p>
+        <div class="promo-points">
+          <div class="promo-point"><span>✓</span> কাছের ডাক্তার ও অনলাইন পরামর্শ</div>
+          <div class="promo-point"><span>✓</span> রিপোর্ট ও প্রেসক্রিপশন এক জায়গায়</div>
+          <div class="promo-point"><span>✓</span> জরুরি রক্ত ও অ্যাম্বুলেন্স খোঁজার সুবিধা</div>
+        </div>
+      </div>
+      <div class="login-card">
+        <h2>আপনার অ্যাকাউন্টে প্রবেশ করুন</h2>
+        <p>আপনি কীভাবে Bijoy Sheba AI ব্যবহার করবেন?</p>
+        <div class="login-slogan">“সব সমাধান একসাথে”</div>
+        <div class="role-picker" role="group" aria-label="অ্যাকাউন্টের ধরন">
+          <button class="role-option active" type="button" data-role="patient"><span
+              class="role-icon">🧑‍🦽</span><span><strong>আমি রোগী</strong><small>সেবা নিতে চাই</small></span></button>
+          <button class="role-option" type="button" data-role="doctor"><span
+              class="role-icon">🩺</span><span><strong>আমি ডাক্তার</strong><small>রোগী দেখতে চাই</small></span></button>
+        </div>
+        <form id="loginForm" class="login-form">
+          <div class="field"><label for="loginName">আপনার নাম</label><input class="form-control" id="loginName"
+              name="name" placeholder="যেমন: মোঃ রহিম" required /></div>
+          <div class="field"><label for="loginPhone">মোবাইল নম্বর</label><input class="form-control" id="loginPhone"
+              name="phone" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" required /></div>
+          <button class="button button-primary button-block" type="submit">প্রবেশ করুন <span>→</span></button>
+        </form>
+        <div class="demo-access"><small>দ্রুত ডেমো দেখতে যেকোনো একটি বেছে নিন</small>
+          <div class="demo-buttons"><button type="button" data-demo-login="patient">রোগী হিসেবে দেখুন</button><button
+              type="button" data-demo-login="doctor">ডাক্তার হিসেবে দেখুন</button></div>
+        </div>
+        <div class="privacy-note">এটি হ্যাকাথনের ডেমো। এখানে OTP, আসল অ্যাকাউন্ট বা সার্ভার নেই। কোনো আসল পেমেন্ট হবে না
+          এবং রিপোর্ট শুধু এই ব্রাউজার ট্যাবে সাময়িকভাবে থাকবে।</div>
+        <div class="login-foot">© ২০২৬ Bijoy Sheba AI · হ্যাকাথন প্রোটোটাইপ</div>
+      </div>
+    </div>
+  </section>
+
+  <div id="appView" class="hidden">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#" id="homeBrand"><span class="brand-mark">✚</span><span class="brand-copy"><strong>Bijoy
+              Sheba AI</strong><small>সব সমাধান একসাথে</small></span></a>
+        <div class="header-actions">
+          <button class="header-btn" id="notificationsButton" type="button" aria-label="নোটিফিকেশন">🔔 <span
+              id="notificationCount"></span><i class="notif-dot hidden" id="notifDot"></i></button>
+          <div class="user-chip"><span class="avatar" id="userAvatar">র</span><span id="userName">রহিম</span><span
+              id="userRole">রোগী</span></div>
+          <button class="header-btn" id="logoutButton" type="button">বের হন</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <aside class="side-nav" id="sideNav"></aside>
+      <main class="content" id="mainContent" tabindex="-1"></main>
+    </div>
+    <nav class="bottom-nav" id="bottomNav" aria-label="মোবাইল মেনু"></nav>
+    <footer class="site-footer">
+      <div><strong>Bijoy Sheba AI</strong>
+        <p>সহজ বাংলায় স্বাস্থ্যসেবা সবার কাছে পৌঁছে দিতে।</p>
+      </div>
+      <div>হ্যাকাথন প্রোটোটাইপ · ২০২৬</div>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close"
+        id="modalClose" type="button" aria-label="বন্ধ করুন">×</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+      const $ = (s, root = document) => root.querySelector(s);
+      const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+      const money = n => '৳' + Number(n).toLocaleString('bn-BD');
+      const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+      const shortTime = () => new Date().toLocaleTimeString('bn-BD', { hour: 'numeric', minute: '2-digit' });
+      const state = {
+        role: 'patient', user: null, route: 'dashboard', uploadedDocs: [], notifications: [], activeFilter: 'সব',
+        selectedPatientId: null, toastTimer: null,
+        doctors: [
+          { id: 'd1', name: 'ডা. নুসরাত জাহান', specialty: 'মেডিসিন', degree: 'এমবিবিএস, এমডি', hospital: 'চট্টগ্রাম মেডিকেল সেবা কেন্দ্র', fee: 500, time: 'সন্ধ্যা ৬টা – রাত ৯টা', symbol: 'ন' },
+          { id: 'd2', name: 'ডা. মাহমুদুল হাসান', specialty: 'শিশু', degree: 'এমবিবিএস, ডি-সিএইচ', hospital: 'শিশু স্বাস্থ্য ক্লিনিক', fee: 400, time: 'বিকেল ৪টা – রাত ৮টা', symbol: 'ম' },
+          { id: 'd3', name: 'ডা. ফারহানা ইসলাম', specialty: 'হৃদরোগ', degree: 'এমবিবিএস, এমডি (কার্ডিওলজি)', hospital: 'হার্ট কেয়ার সেন্টার', fee: 700, time: 'সকাল ১০টা – দুপুর ১টা', symbol: 'ফ' },
+          { id: 'd4', name: 'ডা. আরিফুল করিম', specialty: 'চর্ম', degree: 'এমবিবিএস, ডিডিভি', hospital: 'স্কিন অ্যান্ড কেয়ার', fee: 450, time: 'বিকেল ৫টা – রাত ৯টা', symbol: 'আ' }
+        ],
+        appointments: [
+          { id: 'a1', serial: 1, patient: 'রহিমা খাতুন', phone: 'ডেমো নম্বর', doctor: 'ডা. নুসরাত জাহান', doctorId: 'd1', specialty: 'মেডিসিন', date: 'আজ', time: '১০:৩০', fee: 500, paid: true, status: 'consulting', docs: [{ name: 'আগের প্রেসক্রিপশন.pdf', kind: 'PDF', size: 'নমুনা' }], demo: true },
+          { id: 'a2', serial: 2, patient: 'মোঃ জাহিদ', phone: 'ডেমো নম্বর', doctor: 'ডা. নুসরাত জাহান', doctorId: 'd1', specialty: 'মেডিসিন', date: 'আজ', time: '১০:৪৫', fee: 500, paid: true, status: 'waiting', docs: [{ name: 'রক্ত পরীক্ষার রিপোর্ট.jpg', kind: 'ছবি', size: 'নমুনা' }], demo: true },
+          { id: 'a3', serial: 3, patient: 'সালমা আক্তার', phone: 'ডেমো নম্বর', doctor: 'ডা. নুসরাত জাহান', doctorId: 'd1', specialty: 'মেডিসিন', date: 'আজ', time: '১১:০০', fee: 500, paid: true, status: 'waiting', docs: [], demo: true }
+        ],
+        donors: [
+          { id: 'b1', name: 'মোঃ সোহেল', group: 'A+', area: 'রাঙামাটি সদর', distance: '১.২ কিমি', last: '৩ মাস আগে', available: true },
+          { id: 'b2', name: 'নুসরাত আক্তার', group: 'O+', area: 'কাপ্তাই', distance: '২.৫ কিমি', last: '৪ মাস আগে', available: true },
+          { id: 'b3', name: 'রায়হান উদ্দিন', group: 'B+', area: 'রাঙামাটি সদর', distance: '৩.১ কিমি', last: '৫ মাস আগে', available: true },
+          { id: 'b4', name: 'মেহেদী হাসান', group: 'AB+', area: 'চট্টগ্রাম', distance: '৪.০ কিমি', last: '২ মাস আগে', available: true },
+          { id: 'b5', name: 'তানিয়া ইসলাম', group: 'O-', area: 'কুমিল্লা', distance: '১.৮ কিমি', last: '৬ মাস আগে', available: true },
+          { id: 'b6', name: 'ইমরান হোসেন', group: 'A-', area: 'কাপ্তাই', distance: '৫.২ কিমি', last: '৪ মাস আগে', available: true }
+        ],
+        ambulances: [
+          { id: 'am1', name: 'রাঙামাটি অ্যাম্বুলেন্স সার্ভিস', area: 'রাঙামাটি সদর', rate: 1200, unit: 'প্রথম ৫ কিমি', phone: '01XXXXXXXXX', type: 'সাধারণ অ্যাম্বুলেন্স', available: true },
+          { id: 'am2', name: 'কাপ্তাই জরুরি পরিবহন', area: 'কাপ্তাই', rate: 1500, unit: 'প্রথম ৫ কিমি', phone: '01XXXXXXXXX', type: 'অক্সিজেন সুবিধাসহ', available: true },
+          { id: 'am3', name: 'চট্টগ্রাম লাইফ কেয়ার', area: 'চট্টগ্রাম', rate: 1800, unit: 'প্রথম ৫ কিমি', phone: '01XXXXXXXXX', type: 'এসি অ্যাম্বুলেন্স', available: true },
+          { id: 'am4', name: 'কুমিল্লা এমার্জেন্সি সার্ভিস', area: 'কুমিল্লা', rate: 1400, unit: 'প্রথম ৫ কিমি', phone: '01XXXXXXXXX', type: 'সাধারণ অ্যাম্বুলেন্স', available: true }
+        ],
+        pharmacyItems: [
+          { name: 'ওআরএস (ORS)', category: 'প্রাথমিক', pharmacy: 'জনতা ফার্মেসি', area: 'রাঙামাটি সদর', price: 10, stock: 'নমুনা স্টক আছে' },
+          { name: 'প্যারাসিটামল ৫০০ মি.গ্রা.', category: 'প্রাথমিক', pharmacy: 'মা ফার্মেসি', area: 'কাপ্তাই', price: 2, stock: 'নমুনা স্টক আছে' },
+          { name: 'থার্মোমিটার', category: 'অন্যান্য', pharmacy: 'সেবা মেডিসিন কর্নার', area: 'চট্টগ্রাম', price: 120, stock: 'নমুনা স্টক আছে' },
+          { name: 'ব্যান্ডেজ', category: 'প্রাথমিক', pharmacy: 'জনতা ফার্মেসি', area: 'রাঙামাটি সদর', price: 25, stock: 'নমুনা স্টক আছে' }
+        ]
+      };
+
+      const patientNav = [['dashboard', '⌂', 'হোম'], ['doctors', '🩺', 'ডাক্তার'], ['records', '▤', 'রিপোর্ট'], ['blood', '♥', 'রক্তদাতা'], ['ambulance', '🚑', 'অ্যাম্বুলেন্স'], ['medicines', '＋', 'ওষুধ']];
+      const doctorNav = [['doctorDashboard', '⌂', 'ড্যাশবোর্ড'], ['queue', '☷', 'রোগীর সিরিয়াল'], ['patientRecords', '▤', 'রোগীর রিপোর্ট'], ['notifications', '🔔', 'নোটিফিকেশন']];
+      const routeTitle = { dashboard: 'আপনার স্বাস্থ্যসেবার ঘর', doctors: 'ডাক্তার খুঁজুন', records: 'আপনার রিপোর্ট ও প্রেসক্রিপশন', blood: 'রক্তদাতা খুঁজুন', ambulance: 'অ্যাম্বুলেন্স খুঁজুন', medicines: 'ওষুধ খুঁজুন', doctorDashboard: 'ডাক্তারের ড্যাশবোর্ড', queue: 'রোগীর সিরিয়াল তালিকা', patientRecords: 'রোগীর রিপোর্ট', notifications: 'নোটিফিকেশন' };
+
+      function toast(message) { const el = $('#toast'); el.textContent = message; el.classList.add('show'); clearTimeout(state.toastTimer); state.toastTimer = setTimeout(() => el.classList.remove('show'), 2700) }
+      function openModal(html) { $('#modalContent').innerHTML = html; $('#modalBackdrop').classList.remove('hidden'); $('#modalClose').focus() }
+      function closeModal() { $('#modalBackdrop').classList.add('hidden'); $('#modalContent').innerHTML = '' }
+      function notify(title, message, target = 'all', type = 'info') {
+        state.notifications.unshift({ id: 'n' + Date.now() + Math.random().toString(16).slice(2), title, message, target, type, time: shortTime(), read: false });
+        updateNotificationBadge();
+      }
+      function updateNotificationBadge() { const relevant = state.notifications.filter(n => n.target === 'all' || (state.user && n.target === state.user.name)); $('#notificationCount').textContent = relevant.length ? `(${relevant.length.toLocaleString('bn-BD')})` : ''; $('#notifDot').classList.toggle('hidden', !relevant.some(n => !n.read)) }
+      function login(role, name, phone) { state.role = role; state.user = { name, phone, role }; $('#loginView').classList.add('hidden'); $('#appView').classList.remove('hidden'); $('#userName').textContent = name; $('#userAvatar').textContent = (name || 'ব').trim().charAt(0); $('#userRole').textContent = role === 'patient' ? 'রোগী' : 'ডাক্তার'; state.route = role === 'patient' ? 'dashboard' : 'doctorDashboard'; renderApp(); toast(role === 'patient' ? 'রোগী অ্যাকাউন্টে প্রবেশ করেছেন' : 'ডাক্তার অ্যাকাউন্টে প্রবেশ করেছেন') }
+      function logout() { state.user = null; state.uploadedDocs = []; $('#appView').classList.add('hidden'); $('#loginView').classList.remove('hidden'); $('#loginName').value = ''; $('#loginPhone').value = ''; closeModal() }
+      function navItems() { return state.role === 'patient' ? patientNav : doctorNav }
+      function renderNavigation() {
+        const nav = navItems(); $('#sideNav').innerHTML = `<div class="nav-label">${state.role === 'patient' ? 'রোগীর মেনু' : 'ডাক্তারের মেনু'}</div>${nav.map(([id, icon, label]) => `<button class="nav-item ${state.route === id ? 'active' : ''}" data-route="${id}" type="button"><span class="nav-icon">${icon}</span>${label}</button>`).join('')}<div class="nav-separator"></div><button class="nav-item" data-action="help" type="button"><span class="nav-icon">ⓘ</span>সাহায্য ও নিরাপত্তা</button><div class="side-help"><strong>জরুরি অবস্থা?</strong>শ্বাসকষ্ট, বুকে ব্যথা বা অতিরিক্ত রক্তক্ষরণ হলে অনলাইনে অপেক্ষা না করে জরুরি চিকিৎসা নিন।</div>`;
+        $('#bottomNav').innerHTML = nav.slice(0, 6).map(([id, icon, label]) => `<button class="${state.route === id ? 'active' : ''}" data-route="${id}" type="button"><span>${icon}</span><small>${label}</small></button>`).join('')
+      }
+      function pageHeader(title, description, badge = 'ডেমো প্রোটোটাইপ') { return `<div class="page-title-row"><div><div class="eyebrow">BIJOY SHEBA AI</div><h1>${title}</h1><p>${description}</p></div><span class="soft-pill">${badge}</span></div>` }
+      function renderApp() {
+        renderNavigation(); const routes = state.role === 'patient' ? {
+          dashboard: renderPatientDashboard, doctors: renderDoctors, records: renderRecords, blood: renderBlood, ambulance: renderAmbulance, medicines: renderMedicines, notifications: renderNotifications
+        } : { doctorDashboard: renderDoctorDashboard, queue: renderQueue, patientRecords: renderPatientRecords, notifications: renderNotifications };
+        const render = routes[state.route] || routes[Object.keys(routes)[0]]; $('#mainContent').innerHTML = render(); renderNavigation(); updateNotificationBadge();
+      }
+      function go(route) { const valid = state.role === 'patient' ? patientNav.map(x => x[0]).concat('notifications') : doctorNav.map(x => x[0]); if (!valid.includes(route)) return; state.route = route; renderApp(); window.scrollTo({ top: 0, behavior: 'smooth' }) }
+      function appointmentsForCurrentUser() { return state.appointments.filter(a => !a.demo && a.patient === state.user?.name) }
+      function renderPatientDashboard() {
+        const my = appointmentsForCurrentUser(); const relevant = state.notifications.filter(n => n.target === 'all' || n.target === state.user.name);
+        return `${pageHeader('আসসালামু আলাইকুম, ' + escapeHTML(state.user.name) + '!', 'আপনার প্রয়োজনীয় স্বাস্থ্যসেবা বেছে নিন।')}
+        <section class="welcome-card"><div><span class="welcome-badge">আপনার পাশে, প্রতিদিন</span><h2>সুস্থ থাকুন, পাশে আছি আমরা</h2><p>ডাক্তার দেখানো, রিপোর্ট রাখা, রক্তদাতা বা অ্যাম্বুলেন্স খোঁজা—সব এক জায়গায়।</p><button class="button button-white" data-route="doctors" type="button">ডাক্তার খুঁজুন →</button></div></section>
+        <div class="service-grid">
+          <button class="service-card" data-route="doctors"><span class="service-icon">🩺</span><strong>ডাক্তার দেখান</strong><p>বিশেষজ্ঞ ডাক্তার বেছে সিরিয়াল নিন।</p></button>
+          <button class="service-card" data-route="records"><span class="service-icon">▤</span><strong>রিপোর্ট রাখুন</strong><p>আগের রিপোর্ট বা প্রেসক্রিপশন যোগ করুন।</p></button>
+          <button class="service-card" data-route="blood"><span class="service-icon">♥</span><strong>রক্ত খুঁজুন</strong><p>রক্তের গ্রুপ ও এলাকা দিয়ে দাতা খুঁজুন।</p></button>
+          <button class="service-card" data-route="ambulance"><span class="service-icon">🚑</span><strong>অ্যাম্বুলেন্স</strong><p>এলাকা অনুযায়ী সেবা ও ভাড়া দেখুন।</p></button>
+        </div>
+        <div class="split-grid">
+          <section class="panel"><div class="section-head" style="margin:0 0 8px"><div><h2>আপনার ডাক্তার দেখানোর সিরিয়াল</h2><p>নিবন্ধনের পর এখানে দেখা যাবে</p></div><button class="text-link" data-route="doctors">ডাক্তার খুঁজুন</button></div>${my.length ? my.map(a => `<div class="appointment-mini"><div><strong>সিরিয়াল ${a.serial.toLocaleString('bn-BD')} · ${escapeHTML(a.doctor)}</strong><small>${escapeHTML(a.date)} · ${escapeHTML(a.time)} · ${money(a.fee)} পরিশোধিত (ডেমো)</small></div><span class="status-pill ${a.status}">${statusLabel(a.status)}</span></div>`).join('') : '<div class="empty-inline">এখনো কোনো সিরিয়াল নেওয়া হয়নি।<br>ডাক্তার বেছে সিরিয়াল নিতে পারেন।</div>'}</section>
+          <section class="panel"><h3>নোটিফিকেশন</h3><p class="panel-sub">ডাক্তার বা সেবা থেকে বার্তা</p>${relevant.slice(0, 2).length ? relevant.slice(0, 2).map(notificationHTML).join('') : '<div class="empty-inline">এখনো কোনো নতুন নোটিফিকেশন নেই।</div>'}<button class="text-link" data-route="notifications">সব নোটিফিকেশন দেখুন →</button></section>
+        </div>
+        <section class="notice"><span>ⓘ</span><div><b>জরুরি সতর্কতা</b>অত্যন্ত জরুরি অবস্থায় অ্যাপের উত্তর বা ডোনার রিপ্লাইয়ের জন্য অপেক্ষা করবেন না। নিকটস্থ হাসপাতাল বা জরুরি সেবায় যোগাযোগ করুন।</div></section>`}
+      function statusLabel(status) { return ({ waiting: 'অপেক্ষায়', ready: 'প্রস্তুত হতে বলা হয়েছে', consulting: 'পরামর্শ চলছে', completed: 'সম্পন্ন' })[status] || status }
+      function notificationHTML(n) { return `<div class="notification-item"><span class="notification-icon">${n.type === 'blood' ? '♥' : n.type === 'queue' ? '🔔' : '✓'}</span><div><strong>${escapeHTML(n.title)}</strong><p>${escapeHTML(n.message)}</p><small>${escapeHTML(n.time)}</small></div></div>` }
+
+      function renderDoctors() {
+        state.activeFilter = 'সব'; return `${pageHeader('আপনার জন্য ডাক্তার খুঁজুন', 'বিভাগ বেছে ডাক্তার দেখুন এবং পরামর্শের সিরিয়াল নিন।')}
+        <div class="toolbar"><input id="doctorSearch" class="search-input" placeholder="ডাক্তারের নাম বা বিভাগ লিখুন" /><span class="result-count">সব ডাক্তার ও ফি ডেমো তথ্য</span></div>
+        <div class="filter-chips" id="doctorFilters">${['সব', 'মেডিসিন', 'শিশু', 'হৃদরোগ', 'চর্ম'].map((f, i) => `<button class="chip ${i === 0 ? 'active' : ''}" data-filter="${f}" type="button">${f === 'সব' ? 'সব বিভাগ' : f}</button>`).join('')}</div>
+        <div class="section-head"><div><h2>ডাক্তারের তালিকা</h2><p id="doctorCount">${state.doctors.length} জন নমুনা ডাক্তার</p></div></div><div class="doctor-grid" id="doctorGrid">${doctorCards(state.doctors)}</div>
+        <div class="warning-box">এখানে দেখানো চিকিৎসক ও ফি কাল্পনিক। বাস্তব ব্যবহারের আগে চিকিৎসকের BMDC নিবন্ধন ও পরিচয় যাচাই করতে হবে।</div>`}
+      function doctorCards(list) { return list.map(d => `<article class="doctor-card"><div class="doctor-avatar">${d.symbol}</div><div class="doctor-info"><h3>${escapeHTML(d.name)}</h3><p>${escapeHTML(d.specialty)} · ${escapeHTML(d.degree)}</p><div class="doctor-meta"><span>🏥 ${escapeHTML(d.hospital)}</span><span>🕒 ${escapeHTML(d.time)}</span></div><div class="doctor-actions"><span class="fee">${money(d.fee)} <small style="font-size:10px;color:#7a9189;font-weight:400">/ পরামর্শ</small></span><button class="button button-primary button-small" data-book="${d.id}" type="button">সিরিয়াল নিন</button></div></div></article>`).join('') || '<div class="empty-inline">কোনো ডাক্তার পাওয়া যায়নি।</div>' }
+      function filterDoctors() { const q = ($('#doctorSearch')?.value || '').trim().toLowerCase(); const f = state.activeFilter; const list = state.doctors.filter(d => (f === 'সব' || d.specialty === f) && (`${d.name} ${d.specialty} ${d.degree}`.toLowerCase().includes(q))); $('#doctorGrid').innerHTML = doctorCards(list); $('#doctorCount').textContent = `${list.length.toLocaleString('bn-BD')} জন ডাক্তার` }
+      function openBooking(id) {
+        const d = state.doctors.find(x => x.id === id); if (!d) return; openModal(`<h2 id="modalTitle">${escapeHTML(d.name)}-এর সিরিয়াল নিন</h2><p class="modal-intro">${escapeHTML(d.specialty)} · ${escapeHTML(d.degree)} · সব তথ্য ডেমো</p>
+        <form id="bookingForm"><div class="form-grid"><div class="field"><label>রোগীর নাম</label><input class="form-control" value="${escapeHTML(state.user.name)}" readonly></div><div class="field"><label>মোবাইল নম্বর</label><input class="form-control" value="${escapeHTML(state.user.phone)}" readonly></div><div class="field"><label for="bookingDate">তারিখ বেছে নিন</label><input id="bookingDate" class="form-control" type="date" required></div><div class="field"><label for="bookingTime">সময় বেছে নিন</label><select id="bookingTime" class="form-control"><option>সন্ধ্যা ৬:০০</option><option>সন্ধ্যা ৬:৩০</option><option>সন্ধ্যা ৭:০০</option><option>সন্ধ্যা ৭:৩০</option><option>রাত ৮:০০</option></select></div><div class="field full"><label for="bookingReason">কী সমস্যা হচ্ছে? <small>(ঐচ্ছিক)</small></label><textarea id="bookingReason" class="form-control" placeholder="আপনার সমস্যাটি সংক্ষেপে লিখুন"></textarea></div><div class="field full"><label for="paymentMethod">পেমেন্ট পদ্ধতি বেছে নিন</label><select id="paymentMethod" class="form-control"><option value="bKash">বিকাশ (ডেমো)</option><option value="Nagad">নগদ (ডেমো)</option><option value="Card">কার্ড (ডেমো)</option></select></div></div>
+        <div class="payment-total"><span>ডাক্তারের পরামর্শ ফি</span><strong>${money(d.fee)}</strong></div><div class="warning-box">এটি শুধু পেমেন্ট স্ক্রিনের ডেমো। কোনো টাকা কাটা হবে না। বাস্তব পেমেন্টের জন্য অনুমোদিত পেমেন্ট গেটওয়ে যুক্ত করতে হবে।</div><div class="modal-actions"><button class="button button-outline" type="button" data-close-modal>বাতিল</button><button class="button button-primary" type="submit">পেমেন্ট করে সিরিয়াল নিন</button></div></form>`);
+        const dt = new Date(); dt.setMinutes(dt.getMinutes() - dt.getTimezoneOffset()); $('#bookingDate').min = dt.toISOString().slice(0, 10); $('#bookingDate').value = dt.toISOString().slice(0, 10);
+        $('#bookingForm').addEventListener('submit', e => { e.preventDefault(); const serial = Math.max(...state.appointments.map(a => a.serial), 0) + 1; const date = $('#bookingDate').value; const dateText = date === new Date().toISOString().slice(0, 10) ? 'আজ' : new Date(date + 'T12:00:00').toLocaleDateString('bn-BD'); const appointment = { id: 'a' + Date.now(), serial, patient: state.user.name, phone: state.user.phone, doctor: d.name, doctorId: d.id, specialty: d.specialty, date: dateText, time: $('#bookingTime').value, fee: d.fee, paid: true, payment: $('#paymentMethod').value, status: 'waiting', reason: $('#bookingReason').value, docs: state.uploadedDocs.map(f => ({ name: f.name, kind: f.type.includes('pdf') ? 'PDF' : 'ছবি', size: formatSize(f.size), file: f })), demo: false }; state.appointments.push(appointment); notify('সিরিয়াল নিশ্চিত হয়েছে', `আপনার ${d.name}-এর কাছে সিরিয়াল ${serial.toLocaleString('bn-BD')}। এটি পেমেন্টের ডেমো নিশ্চিতকরণ।`, state.user.name, 'queue'); closeModal(); go('dashboard'); toast(`ডেমো পেমেন্ট সফল! আপনার সিরিয়াল ${serial.toLocaleString('bn-BD')}`) });
+      }
+
+      function renderRecords() {
+        return `${pageHeader('আপনার রিপোর্ট ও প্রেসক্রিপশন', 'ডাক্তারের সঙ্গে কথা বলার আগে প্রয়োজনীয় কাগজপত্র যোগ করুন।')}
+        <section class="panel"><h3>রিপোর্ট বা প্রেসক্রিপশন যোগ করুন</h3><p class="panel-sub">ছবি (JPG, PNG) অথবা PDF ফাইল বেছে নিন।</p><div class="upload-box"><div class="upload-symbol">⇧</div><strong>আপনার ফাইল এখানে যোগ করুন</strong><p>রক্ত পরীক্ষার রিপোর্ট, এক্স-রে, আগের প্রেসক্রিপশন ইত্যাদি</p><label class="button button-primary button-small" for="recordsFileInput">ফাইল বেছে নিন</label><input class="file-input" id="recordsFileInput" type="file" accept="image/*,.pdf,application/pdf" multiple></div><div id="uploadedFileList" class="file-list">${renderFileRows()}</div></section>
+        <div class="notice"><span>🔒</span><div><b>আপনার গোপনীয়তা</b>এই ডেমোতে ফাইল সার্ভারে পাঠানো হয় না। ফাইলের নাম এই ব্রাউজার ট্যাবের মেমোরিতে থাকে এবং পেজ রিফ্রেশ করলে মুছে যাবে। বাস্তব সেবায় নিরাপদ এনক্রিপ্টেড স্টোরেজ ও রোগীর সম্মতি প্রয়োজন।</div></div>`}
+      function formatSize(bytes) { if (!bytes) return '—'; return bytes < 1024 * 1024 ? Math.max(1, Math.round(bytes / 1024)) + ' KB' : (bytes / 1024 / 1024).toFixed(1) + ' MB' }
+      function renderFileRows() { return state.uploadedDocs.length ? state.uploadedDocs.map((f, i) => `<div class="file-row"><span class="file-type">${f.type.includes('pdf') ? 'PDF' : 'IMG'}</span><div class="file-meta"><strong>${escapeHTML(f.name)}</strong><small>${formatSize(f.size)} · এই ডিভাইসে সাময়িকভাবে রাখা</small></div><button class="text-link" data-remove-file="${i}" type="button">মুছুন</button></div>`).join('') : '<div class="empty-inline">এখনো কোনো রিপোর্ট যোগ করা হয়নি।</div>' }
+      function syncCurrentUserDocs() { if (!state.user || state.role !== 'patient') return; const docs = state.uploadedDocs.map(f => ({ name: f.name, kind: f.type.includes('pdf') ? 'PDF' : 'ছবি', size: formatSize(f.size), file: f })); state.appointments.filter(a => !a.demo && a.patient === state.user.name).forEach(a => a.docs = docs) }
+      function handleFiles(files) { const allowed = [...files].filter(f => f.type.startsWith('image/') || f.type === 'application/pdf'); if (!allowed.length) { toast('শুধু ছবি অথবা PDF ফাইল যোগ করুন'); return } if (state.uploadedDocs.length + allowed.length > 10) { toast('সর্বোচ্চ ১০টি ফাইল যোগ করা যাবে'); return } for (const f of allowed) { if (f.size > 10 * 1024 * 1024) { toast(f.name + ' ১০ MB-এর বেশি, যোগ করা হয়নি'); continue } state.uploadedDocs.push(f) } syncCurrentUserDocs(); $('#uploadedFileList').innerHTML = renderFileRows(); toast('ফাইলের তালিকা যোগ হয়েছে (শুধু ডেমো)') }
+
+      function renderBlood() {
+        return `${pageHeader('জরুরি রক্তদাতা খুঁজুন', 'রক্তের গ্রুপ ও এলাকা লিখে কাছাকাছি নমুনা দাতার তালিকা দেখুন।')}
+        <section class="card blood-search-card"><h2>আপনার কী রক্ত প্রয়োজন?</h2><p>রক্তের গ্রুপ এবং কোথায় রক্ত প্রয়োজন তা লিখুন।</p><form id="bloodSearchForm"><div class="form-grid"><div class="field"><label for="bloodGroup">রক্তের গ্রুপ</label><select class="form-control" id="bloodGroup" required><option value="">রক্তের গ্রুপ বেছে নিন</option>${['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map(x => `<option>${x}</option>`).join('')}</select></div><div class="field"><label for="bloodLocation">কোথায় রক্ত প্রয়োজন?</label><input class="form-control" id="bloodLocation" placeholder="যেমন: রাঙামাটি সদর / কাপ্তাই" required></div></div><button class="button button-primary" style="margin-top:14px" type="submit">রক্তদাতা খুঁজুন</button></form></section>
+        <div class="section-head"><div><h2>কাছাকাছি রক্তদাতা</h2><p id="donorCount">খোঁজার পর তালিকা দেখা যাবে</p></div><span class="soft-pill">নমুনা তথ্য</span></div><div class="donor-list" id="donorList"><div class="empty-inline" style="grid-column:1/-1">প্রথমে রক্তের গ্রুপ ও এলাকা লিখে খুঁজুন।</div></div>
+        <div class="warning-box">এখানে দেখানো দাতারা কাল্পনিক নমুনা। রক্তের গ্রুপ, দাতার স্বাস্থ্য, অবস্থান ও প্রাপ্যতা বাস্তবে যাচাই করতে হবে। জরুরি অবস্থায় ব্লাড ব্যাংক বা হাসপাতালের সঙ্গে সরাসরি যোগাযোগ করুন।</div>`}
+      function findAreaMatch(itemArea, query) { const a = itemArea.toLowerCase(), q = query.trim().toLowerCase(); return !q || a.includes(q) || q.includes(a) || ({ 'রাঙ্গামাটি': 'রাঙামাটি', 'রাঙামাটি': 'রাঙামাটি', 'কাপ্তাই': 'কাপ্তাই', 'chittagong': 'চট্টগ্রাম', 'chattogram': 'চট্টগ্রাম' }[q] || '').includes(a) }
+      function searchDonors(group, location) {
+        const found = state.donors.filter(d => d.group === group && findAreaMatch(d.area, location)); $('#donorCount').textContent = `${found.length.toLocaleString('bn-BD')} জন নমুনা দাতা পাওয়া গেছে`;
+        $('#donorList').innerHTML = found.length ? found.map(d => `<article class="donor-card"><div class="donor-top"><div class="blood-drop">${d.group}</div><div><h3>${escapeHTML(d.name)}</h3><p>${escapeHTML(d.area)} · ${escapeHTML(d.distance)}</p></div></div><div class="donor-details"><span>শেষ রক্তদান: ${escapeHTML(d.last)}</span><span class="status-pill">যোগাযোগের অনুরোধ নেওয়া যাবে</span></div><div class="doctor-actions"><span class="result-count">নমুনা দাতা · যাচাই হয়নি</span><button class="button button-primary button-small" data-donor="${d.id}" type="button">বার্তা / পোক দিন</button></div></article>`).join('') : '<div class="empty-inline" style="grid-column:1/-1">এই এলাকায় এই গ্রুপের কোনো নমুনা দাতা পাওয়া যায়নি। অন্য এলাকা দিয়ে চেষ্টা করুন।</div>'
+      }
+      function pokeDonor(id) { const d = state.donors.find(x => x.id === id); if (!d) return; openModal(`<h2 id="modalTitle">${escapeHTML(d.name)}-কে রক্তের অনুরোধ পাঠান</h2><p class="modal-intro">রক্তের গ্রুপ: ${d.group} · এলাকা: ${escapeHTML(d.area)}</p><form id="donorMessageForm"><div class="field"><label for="bloodPatientName">রোগীর নাম</label><input id="bloodPatientName" class="form-control" value="${escapeHTML(state.user.name)}" required></div><div class="field" style="margin-top:12px"><label for="bloodRequestMessage">বার্তা</label><textarea id="bloodRequestMessage" class="form-control" required>আমাদের ${d.group} রক্ত জরুরি প্রয়োজন। আপনি কি রক্ত দিতে পারবেন?</textarea></div><div class="warning-box">ডেমোতে এটি শুধু একটি নমুনা নোটিফিকেশন তৈরি করবে। বাস্তবে দাতাকে বার্তা পাঠাতে অ্যাকাউন্ট, সম্মতি ও নোটিফিকেশন সার্ভার লাগবে।</div><div class="modal-actions"><button class="button button-outline" type="button" data-close-modal>বাতিল</button><button class="button button-primary" type="submit">অনুরোধ পাঠান</button></div></form>`); $('#donorMessageForm').addEventListener('submit', e => { e.preventDefault(); notify('নতুন রক্তের অনুরোধ', `${state.user.name} (${$('#bloodPatientName').value}) ${d.group} রক্তের জন্য যোগাযোগ করতে চান। বার্তা: ${$('#bloodRequestMessage').value}`, d.name, 'blood'); closeModal(); toast('ডেমো অনুরোধ পাঠানো হয়েছে—দাতার নোটিফিকেশন তৈরি হয়েছে') }) }
+
+      function renderAmbulance() {
+        return `${pageHeader('অ্যাম্বুলেন্স খুঁজুন', 'আপনার অবস্থান লিখুন—এলাকা অনুযায়ী নমুনা অ্যাম্বুলেন্স সেবা দেখুন।')}
+        <section class="panel"><h3>আপনি কোথায় আছেন?</h3><p class="panel-sub">আপনার এলাকা বা হাসপাতালের নাম লিখুন।</p><form id="ambulanceSearchForm"><div class="field"><label for="ambulanceLocation">আপনার অবস্থান</label><input class="form-control" id="ambulanceLocation" placeholder="যেমন: কাপ্তাই, রাঙামাটি সদর" required></div><button class="button button-primary" style="margin-top:12px" type="submit">অ্যাম্বুলেন্স খুঁজুন</button></form></section>
+        <div class="section-head"><div><h2>আপনার এলাকার অ্যাম্বুলেন্স</h2><p id="ambulanceCount">খোঁজার পর তালিকা দেখা যাবে</p></div><span class="soft-pill">ডেমো ভাড়া</span></div><div class="ambulance-list" id="ambulanceList"><div class="empty-inline" style="grid-column:1/-1">প্রথমে আপনার অবস্থান লিখুন।</div></div>
+        <div class="warning-box">এখানে দেখানো অ্যাম্বুলেন্স, ভাড়া ও ফোন নম্বর নমুনা। বাস্তব গাড়ির উপস্থিতি, ভাড়া ও সেবার ধরন সরাসরি যাচাই করুন। জীবন-ঝুঁকির জরুরি অবস্থায় ৯৯৯ বা নিকটস্থ হাসপাতালের জরুরি বিভাগে যোগাযোগ করুন।</div>`}
+      function searchAmbulances(location) {
+        const found = state.ambulances.filter(a => findAreaMatch(a.area, location)); $('#ambulanceCount').textContent = `${found.length.toLocaleString('bn-BD')}টি নমুনা সেবা পাওয়া গেছে`;
+        $('#ambulanceList').innerHTML = found.length ? found.map(a => `<article class="ambulance-card"><div class="ambulance-top"><div class="ambulance-symbol">🚑</div><div><h3>${escapeHTML(a.name)}</h3><p>${escapeHTML(a.area)} · ${escapeHTML(a.type)}</p></div></div><div class="donor-details"><span class="rate">${money(a.rate)} <small>/ ${escapeHTML(a.unit)}</small></span><span class="status-pill">নমুনা উপলব্ধ</span></div><div class="phone-box">☎ ${escapeHTML(a.phone)} <small style="color:#879891;font-weight:400">(ডেমো নম্বর)</small></div><button class="button button-outline button-block button-small" style="margin-top:10px" data-ambulance="${a.id}" type="button">যোগাযোগের অনুরোধ</button></article>`).join('') : '<div class="empty-inline" style="grid-column:1/-1">এই এলাকায় কোনো নমুনা সেবা নেই। কাছের বড় এলাকার নাম দিয়ে খুঁজুন।</div>'
+      }
+      function requestAmbulance(id) { const a = state.ambulances.find(x => x.id === id); if (!a) return; openModal(`<h2 id="modalTitle">অ্যাম্বুলেন্সের যোগাযোগের অনুরোধ</h2><p class="modal-intro">${escapeHTML(a.name)} · ${escapeHTML(a.area)}</p><div class="payment-total"><span>নমুনা ভাড়া</span><strong>${money(a.rate)}</strong></div><div class="phone-box">ফোন নম্বর: ${a.phone} (ডেমো নম্বর)</div><div class="warning-box">এটি বাস্তব বুকিং নয়। এই ডেমো কোনো অ্যাম্বুলেন্স পাঠায় না। জরুরি অবস্থায় ৯৯৯ বা হাসপাতালে যোগাযোগ করুন।</div><div class="modal-actions"><button class="button button-outline" data-close-modal type="button">বন্ধ করুন</button><button class="button button-primary" id="sendAmbulanceRequest" type="button">ডেমো অনুরোধ পাঠান</button></div>`); $('#sendAmbulanceRequest').onclick = () => { notify('অ্যাম্বুলেন্স অনুরোধ', `${state.user.name} ${a.area} এলাকায় ${a.name}-এর জন্য যোগাযোগ চেয়েছেন।`, 'all', 'info'); closeModal(); toast('ডেমো অনুরোধ তৈরি হয়েছে; বাস্তব গাড়ি পাঠানো হয়নি') } }
+
+      function renderMedicines() {
+        state.activeFilter = 'সব'; return `${pageHeader('ওষুধ খুঁজুন', 'ওষুধের নাম লিখে নমুনা ফার্মেসির তথ্য দেখুন।')}
+        <section class="panel"><div class="field"><label for="medicineSearch">ওষুধের নাম</label><input id="medicineSearch" class="form-control" placeholder="যেমন: ORS, প্যারাসিটামল, ব্যান্ডেজ"></div><div class="filter-chips" id="medicineFilters" style="margin-top:12px">${['সব', 'প্রাথমিক', 'অন্যান্য'].map((x, i) => `<button class="chip ${i === 0 ? 'active' : ''}" data-medfilter="${x}" type="button">${x === 'সব' ? 'সব ওষুধ' : x}</button>`).join('')}</div></section>
+        <div class="section-head"><div><h2>ফার্মেসির নমুনা তথ্য</h2><p id="medicineCount">লাইভ স্টক নয়</p></div></div><div class="donor-list" id="medicineList">${medicineCards(state.pharmacyItems)}</div>
+        <div class="warning-box">ফার্মেসি ও ওষুধের স্টক কাল্পনিক। প্রেসক্রিপশনের ওষুধের জন্য নিবন্ধিত চিকিৎসকের পরামর্শ নিন। ওষুধ কেনার আগে ফার্মেসিতে স্টক, দাম ও মেয়াদ যাচাই করুন।</div>`}
+      function medicineCards(list) { return list.map(m => `<article class="donor-card"><div class="donor-top"><div class="blood-drop" style="background:#eaf5f1;color:#087f72">＋</div><div><h3>${escapeHTML(m.name)}</h3><p>${escapeHTML(m.pharmacy)} · ${escapeHTML(m.area)}</p></div></div><div class="donor-details"><span>${escapeHTML(m.stock)}</span><strong>${money(m.price)}</strong></div><span class="result-count">${escapeHTML(m.category)} · নমুনা মূল্য</span></article>`).join('') || '<div class="empty-inline" style="grid-column:1/-1">কোনো ওষুধ পাওয়া যায়নি।</div>' }
+      function filterMedicines() { const q = ($('#medicineSearch')?.value || '').toLowerCase(); const list = state.pharmacyItems.filter(m => (state.activeFilter === 'সব' || m.category === state.activeFilter) && `${m.name} ${m.pharmacy} ${m.area}`.toLowerCase().includes(q)); $('#medicineList').innerHTML = medicineCards(list); $('#medicineCount').textContent = `${list.length.toLocaleString('bn-BD')}টি নমুনা ফলাফল` }
+
+      function doctorAppointments() { return state.appointments.filter(a => a.doctorId === 'd1' || a.doctor === state.user?.name || a.doctorId === state.selectedDoctorId).sort((a, b) => a.serial - b.serial) }
+      function renderDoctorDashboard() {
+        const queue = doctorAppointments(); const waiting = queue.filter(a => a.status === 'waiting').length; const finished = queue.filter(a => a.status === 'completed').length; const current = queue.find(a => a.status === 'consulting') || queue.find(a => a.status === 'ready') || queue.find(a => a.status === 'waiting');
+        return `${pageHeader('স্বাগতম, ' + escapeHTML(state.user.name), 'আপনার আজকের রোগী, সিরিয়াল ও রিপোর্ট এক জায়গায় দেখুন।', 'ডাক্তার অ্যাকাউন্ট')}
+        <div class="queue-summary"><div class="stat-card"><small>আজকের রোগী</small><strong>${queue.length.toLocaleString('bn-BD')}</strong></div><div class="stat-card"><small>অপেক্ষায়</small><strong>${waiting.toLocaleString('bn-BD')}</strong></div><div class="stat-card"><small>সম্পন্ন</small><strong>${finished.toLocaleString('bn-BD')}</strong></div></div>
+        <div class="split-grid"><section class="panel"><h3>এখনকার রোগী</h3><p class="panel-sub">পরামর্শের জন্য বর্তমান সিরিয়াল</p>${current ? `<div class="appointment-mini"><div><strong>সিরিয়াল ${current.serial.toLocaleString('bn-BD')} · ${escapeHTML(current.patient)}</strong><small>${escapeHTML(current.time)} · ${escapeHTML(current.specialty)}</small></div><span class="status-pill ${current.status}">${statusLabel(current.status)}</span></div><div class="patient-detail"><h4>রোগীর সংক্ষিপ্ত তথ্য</h4><p>নাম: ${escapeHTML(current.patient)}</p><p>মোবাইল: ${escapeHTML(current.phone)}</p><p>আগের রিপোর্ট: ${(current.docs || []).length.toLocaleString('bn-BD')}টি</p><button class="button button-outline button-small" data-view-patient="${current.id}" type="button">রিপোর্ট দেখুন</button></div>` : '<div class="empty-inline">এখন কোনো রোগী নেই।</div>'}<button class="button button-primary button-block" style="margin-top:13px" data-route="queue">সম্পূর্ণ সিরিয়াল তালিকা দেখুন →</button></section>
+        <section class="panel"><h3>কুইক অ্যাকশন</h3><p class="panel-sub">রোগীর সময় বাঁচাতে নোটিফিকেশন পাঠান</p><div class="empty-inline" style="text-align:left"><strong style="color:#23463e">পরবর্তী রোগীকে প্রস্তুত করুন</strong><p style="margin:4px 0 0">বর্তমান রোগী শেষ হওয়ার আগেই পরের রোগীকে প্রস্তুত হতে জানাতে পারেন।</p></div><button class="button button-primary button-block" style="margin-top:12px" data-action="notify-next">পরবর্তী রোগীকে অ্যালার্ট পাঠান</button><button class="button button-outline button-block" style="margin-top:8px" data-route="patientRecords">রোগীর রিপোর্ট দেখুন</button></section></div>
+        <div class="notice"><span>ⓘ</span><div><b>ডেমো অ্যাকাউন্ট</b>এই সিরিয়ালগুলো নমুনা রোগী দিয়ে তৈরি। বাস্তব রোগীর তথ্য কেবল অনুমোদিত চিকিৎসক নিরাপদভাবে দেখতে পারবেন।</div></div>`}
+      function currentDoctorQueue() { return doctorAppointments() }
+      function renderQueue() {
+        const queue = currentDoctorQueue(); return `${pageHeader('রোগীর সিরিয়াল তালিকা', 'একজনের পর একজন রোগী দেখুন এবং পরের রোগীকে প্রস্তুত হওয়ার বার্তা পাঠান।', 'ডেমো রোগী তালিকা')}
+        <div class="queue-summary"><div class="stat-card"><small>মোট সিরিয়াল</small><strong>${queue.length.toLocaleString('bn-BD')}</strong></div><div class="stat-card"><small>অপেক্ষায়</small><strong>${queue.filter(a => a.status === 'waiting' || a.status === 'ready').length.toLocaleString('bn-BD')}</strong></div><div class="stat-card"><small>সম্পন্ন</small><strong>${queue.filter(a => a.status === 'completed').length.toLocaleString('bn-BD')}</strong></div></div>
+        <div class="queue-layout"><section class="panel"><h3>আজকের রোগী</h3><p class="panel-sub">সিরিয়াল অনুযায়ী সাজানো</p><div id="queueList">${queue.map(queueRow).join('')}</div></section><section class="panel"><h3>রোগীকে প্রস্তুত করুন</h3><p class="panel-sub">অ্যালার্ট পাঠালে রোগীর নোটিফিকেশনে দেখা যাবে (ডেমো)।</p><div class="empty-inline" style="text-align:left">সিরিয়াল তালিকা থেকে রোগী বেছে নিন।</div><div id="selectedPatientPanel">${selectedPatientPanel(queue.find(a => a.status === 'consulting') || queue[0])}</div><div class="warning-box">এই অ্যালার্ট কেবল এই প্রোটোটাইপের মধ্যে দেখানো হয়। SMS বা মোবাইল push notification পাঠানো হয় না।</div></section></div>`
+      }
+      function queueRow(a) { return `<div class="queue-row"><span class="serial">${a.serial.toLocaleString('bn-BD')}</span><div><strong>${escapeHTML(a.patient)}</strong><small>${escapeHTML(a.time)} · ${escapeHTML(a.doctor)}</small><span class="status-pill ${a.status}">${statusLabel(a.status)}</span></div><div class="queue-actions"><button class="button button-outline button-small" data-select-patient="${a.id}" type="button">বিস্তারিত</button>${a.status === 'waiting' ? `<button class="button button-primary button-small" data-alert-patient="${a.id}" type="button">অ্যালার্ট</button>` : ''}${a.status === 'ready' ? `<button class="button button-primary button-small" data-start-patient="${a.id}" type="button">শুরু করুন</button>` : ''}</div></div>` }
+      function selectedPatientPanel(a) { if (!a) return '<div class="empty-inline">কোনো রোগী বাছাই করা হয়নি।</div>'; return `<div class="patient-detail"><h4>সিরিয়াল ${a.serial.toLocaleString('bn-BD')} · ${escapeHTML(a.patient)}</h4><p>সময়: ${escapeHTML(a.time)} · অবস্থা: ${statusLabel(a.status)}</p><p>রোগীর রিপোর্ট: ${(a.docs || []).length.toLocaleString('bn-BD')}টি</p><div class="doctor-actions" style="margin-top:10px"><button class="button button-outline button-small" data-view-patient="${a.id}" type="button">রিপোর্ট দেখুন</button>${a.status === 'consulting' ? `<button class="button button-danger button-small" data-complete-patient="${a.id}" type="button">পরামর্শ শেষ</button>` : ''}${a.status === 'waiting' ? `<button class="button button-primary button-small" data-alert-patient="${a.id}" type="button">প্রস্তুত হতে বলুন</button>` : ''}${a.status === 'ready' ? `<button class="button button-primary button-small" data-start-patient="${a.id}" type="button">পরামর্শ শুরু</button>` : ''}</div></div>` }
+      function selectPatient(id) { state.selectedPatientId = id; const a = state.appointments.find(x => x.id === id); if ($('#selectedPatientPanel')) $('#selectedPatientPanel').innerHTML = selectedPatientPanel(a) }
+      function alertPatient(id) { const a = state.appointments.find(x => x.id === id); if (!a) return; a.status = 'ready'; notify('আপনার সিরিয়াল আসছে', `ডাক্তার আপনাকে প্রস্তুত হতে বলেছেন। আপনার সিরিয়াল ${a.serial.toLocaleString('bn-BD')}।`, a.patient, 'queue'); state.selectedPatientId = id; renderApp(); toast('রোগীকে প্রস্তুত হওয়ার অ্যালার্ট পাঠানো হয়েছে (ডেমো)') }
+      function completePatient(id) { const a = state.appointments.find(x => x.id === id); if (!a) return; a.status = 'completed'; const next = state.appointments.filter(x => x.doctorId === a.doctorId && x.status === 'ready').sort((x, y) => x.serial - y.serial)[0] || state.appointments.filter(x => x.doctorId === a.doctorId && x.status === 'waiting').sort((x, y) => x.serial - y.serial)[0]; if (next) { next.status = 'consulting'; notify('এখন আপনার পরামর্শের সময়', `ডাক্তার আপনার সঙ্গে কথা বলা শুরু করবেন। সিরিয়াল ${next.serial.toLocaleString('bn-BD')}।`, next.patient, 'queue') } state.selectedPatientId = next?.id || null; renderApp(); toast('পরামর্শ সম্পন্ন হয়েছে; পরের রোগীকে জানানো হয়েছে (ডেমো)') }
+      function startPatient(id) { const a = state.appointments.find(x => x.id === id); if (!a) return; state.appointments.filter(x => x.doctorId === a.doctorId && x.status === 'consulting').forEach(x => x.status = 'completed'); a.status = 'consulting'; state.selectedPatientId = id; notify('ডাক্তার পরামর্শ শুরু করছেন', `আপনার সঙ্গে এখন পরামর্শ শুরু হবে। সিরিয়াল ${a.serial.toLocaleString('bn-BD')}।`, a.patient, 'queue'); renderApp(); toast('রোগীর পরামর্শ শুরু হয়েছে (ডেমো)') }
+      function renderPatientRecords() {
+        const queue = currentDoctorQueue(); return `${pageHeader('রোগীর রিপোর্ট ও প্রেসক্রিপশন', 'রোগীর নাম বেছে তার দেওয়া ফাইলের তালিকা দেখুন।')}
+        <section class="panel"><div class="field"><label for="recordPatientSelect">রোগী বেছে নিন</label><select class="form-control" id="recordPatientSelect"><option value="">রোগী নির্বাচন করুন</option>${queue.map(a => `<option value="${a.id}" ${state.selectedPatientId === a.id ? 'selected' : ''}>সিরিয়াল ${a.serial} · ${escapeHTML(a.patient)}</option>`).join('')}</select></div><div id="doctorRecordList" style="margin-top:14px">${doctorRecordContent(queue.find(a => a.id === state.selectedPatientId) || queue[0])}</div></section>
+        <div class="warning-box">রোগীর রিপোর্ট ব্যক্তিগত স্বাস্থ্যতথ্য। বাস্তব ব্যবস্থায় শুধু রোগীর সম্মতি থাকা এবং অনুমোদিত চিকিৎসকই এসব দেখতে পারবেন।</div>`}
+      function doctorRecordContent(a) { if (!a) return '<div class="empty-inline">কোনো রোগী নেই।</div>'; const docs = a.docs || []; return `<h3 style="margin:0 0 5px">${escapeHTML(a.patient)} · সিরিয়াল ${a.serial}</h3><p class="panel-sub">${docs.length.toLocaleString('bn-BD')}টি ফাইল যুক্ত</p>${docs.length ? docs.map(f => `<div class="file-row"><span class="file-type">${escapeHTML(f.kind || 'FILE')}</span><div class="file-meta"><strong>${escapeHTML(f.name)}</strong><small>${escapeHTML(f.size || 'নমুনা ফাইল')}</small></div><button class="text-link" data-open-record="${a.id}" data-file-name="${escapeHTML(f.name)}" type="button">বিস্তারিত</button></div>`).join('') : '<div class="empty-inline">এই রোগী এখনো কোনো রিপোর্ট যোগ করেননি।</div>'}` }
+      function viewPatient(id) { const a = state.appointments.find(x => x.id === id); if (!a) return; openModal(`<h2 id="modalTitle">${escapeHTML(a.patient)}-এর রিপোর্ট</h2><p class="modal-intro">সিরিয়াল ${a.serial} · ${a.docs?.length || 0}টি ফাইল</p>${a.docs?.length ? a.docs.map(f => `<div class="file-row"><span class="file-type">${escapeHTML(f.kind || 'FILE')}</span><div class="file-meta"><strong>${escapeHTML(f.name)}</strong><small>${escapeHTML(f.size || 'নমুনা ফাইল')}</small></div></div>`).join('') : '<div class="empty-inline">কোনো রিপোর্ট যুক্ত নেই।</div>'}<div class="warning-box">ডেমোতে শুধু ফাইলের নাম দেখানো হচ্ছে। আসল ফাইলের কনটেন্ট সার্ভারে আপলোড করা হয়নি।</div><div class="modal-actions"><button class="button button-primary" type="button" data-close-modal>ঠিক আছে</button></div>`) }
+      function renderNotifications() {
+        const relevant = state.notifications.filter(n => n.target === 'all' || n.target === state.user.name); relevant.forEach(n => n.read = true); return `${pageHeader('নোটিফিকেশন', 'ডাক্তার, রক্তদাতা বা সেবার অনুরোধের আপডেট এখানে দেখুন।')}
+        <section class="panel"><h3>সাম্প্রতিক বার্তা</h3><p class="panel-sub">এই প্রোটোটাইপের ভেতরে তৈরি হওয়া ডেমো নোটিফিকেশন</p>${relevant.length ? relevant.map(notificationHTML).join('') : '<div class="empty-inline">এখনো কোনো নোটিফিকেশন নেই।</div>'}</section>
+        <div class="warning-box">বাস্তব SMS, WhatsApp বা মোবাইল push notification পাঠানো হয় না। এগুলো দেখানোর জন্য শুধু ডেমো নোটিফিকেশন।</div>`}
+
+      // Global UI interactions
+      $$('.role-option').forEach(btn => btn.addEventListener('click', () => { state.role = btn.dataset.role; $$('.role-option').forEach(x => x.classList.toggle('active', x === btn)); $('#loginName').placeholder = state.role === 'doctor' ? 'যেমন: ডা. নুসরাত জাহান' : 'যেমন: মোঃ রহিম' }));
+      $('#loginForm').addEventListener('submit', e => { e.preventDefault(); const name = $('#loginName').value.trim(); const phone = $('#loginPhone').value.trim(); if (!name) { toast('আপনার নাম লিখুন'); return } if (!/^01[0-9]{9}$/.test(phone)) { toast('১১ সংখ্যার সঠিক বাংলাদেশি মোবাইল নম্বর লিখুন'); return } login(state.role, name, phone) });
+      $$('[data-demo-login]').forEach(btn => btn.addEventListener('click', () => { const role = btn.dataset.demoLogin; login(role, role === 'patient' ? 'মোঃ রহিম' : 'ডা. নুসরাত জাহান', role === 'patient' ? '01700000000' : '01800000000') }));
+      $('#logoutButton').addEventListener('click', logout); $('#modalClose').addEventListener('click', closeModal); $('#modalBackdrop').addEventListener('click', e => { if (e.target === $('#modalBackdrop')) closeModal() }); $('#notificationsButton').addEventListener('click', () => { go('notifications') }); $('#homeBrand').addEventListener('click', e => { e.preventDefault(); go(state.role === 'patient' ? 'dashboard' : 'doctorDashboard') });
+      document.addEventListener('click', e => {
+        const route = e.target.closest('[data-route]'); if (route) { go(route.dataset.route); return }
+        const book = e.target.closest('[data-book]'); if (book) { openBooking(book.dataset.book); return }
+        const close = e.target.closest('[data-close-modal]'); if (close) { closeModal(); return }
+        const help = e.target.closest('[data-action="help"]'); if (help) { openModal(`<h2 id="modalTitle">সাহায্য ও নিরাপত্তা</h2><p class="modal-intro">Bijoy Sheba AI সহজ স্বাস্থ্যসেবা খোঁজার একটি হ্যাকাথন প্রোটোটাইপ।</p><div class="warning-box"><b>জরুরি অবস্থা</b><br>বুকব্যথা, শ্বাসকষ্ট, অজ্ঞান হয়ে যাওয়া বা অতিরিক্ত রক্তক্ষরণ হলে অনলাইনে অপেক্ষা করবেন না। জরুরি সেবা বা নিকটস্থ হাসপাতালের সঙ্গে যোগাযোগ করুন।</div><p class="panel-sub">এই ডেমোতে বাস্তব ডাক্তার, রক্তদাতা, অ্যাম্বুলেন্স, পেমেন্ট বা নোটিফিকেশন নেই।</p><button class="button button-primary button-block" data-close-modal type="button">বুঝেছি</button>`); return }
+        const donor = e.target.closest('[data-donor]'); if (donor) { pokeDonor(donor.dataset.donor); return }
+        const ambulance = e.target.closest('[data-ambulance]'); if (ambulance) { requestAmbulance(ambulance.dataset.ambulance); return }
+        const remove = e.target.closest('[data-remove-file]'); if (remove) { state.uploadedDocs.splice(Number(remove.dataset.removeFile), 1); syncCurrentUserDocs(); $('#uploadedFileList').innerHTML = renderFileRows(); return }
+        const alert = e.target.closest('[data-alert-patient]'); if (alert) { alertPatient(alert.dataset.alertPatient); return }
+        const select = e.target.closest('[data-select-patient]'); if (select) { selectPatient(select.dataset.selectPatient); return }
+        const start = e.target.closest('[data-start-patient]'); if (start) { startPatient(start.dataset.startPatient); return }
+        const complete = e.target.closest('[data-complete-patient]'); if (complete) { completePatient(complete.dataset.completePatient); return }
+        const view = e.target.closest('[data-view-patient]'); if (view) { viewPatient(view.dataset.viewPatient); return }
+        const next = e.target.closest('[data-action="notify-next"]'); if (next) { const a = currentDoctorQueue().filter(x => x.status === 'waiting').sort((x, y) => x.serial - y.serial)[0]; if (a) alertPatient(a.id); else toast('অপেক্ষায় থাকা কোনো রোগী নেই'); return }
+        const openFile = e.target.closest('[data-open-record]'); if (openFile) { const a = state.appointments.find(x => x.id === openFile.dataset.openRecord); viewPatient(a?.id); return }
+      });
+      document.addEventListener('change', e => {
+        if (e.target.id === 'recordsFileInput') { handleFiles(e.target.files); e.target.value = ''; return }
+        if (e.target.id === 'recordPatientSelect') { state.selectedPatientId = e.target.value; const a = state.appointments.find(x => x.id === e.target.value); $('#doctorRecordList').innerHTML = doctorRecordContent(a); return }
+      });
+      document.addEventListener('input', e => { if (e.target.id === 'doctorSearch') filterDoctors(); if (e.target.id === 'medicineSearch') filterMedicines() });
+      document.addEventListener('click', e => {
+        const f = e.target.closest('[data-filter]'); if (f) { state.activeFilter = f.dataset.filter; $$('[data-filter]').forEach(x => x.classList.toggle('active', x === f)); filterDoctors(); return }
+        const mf = e.target.closest('[data-medfilter]'); if (mf) { state.activeFilter = mf.dataset.medfilter; $$('[data-medfilter]').forEach(x => x.classList.toggle('active', x === mf)); filterMedicines() }
+      });
+      document.addEventListener('submit', e => {
+        if (e.target.id === 'bloodSearchForm') { e.preventDefault(); searchDonors($('#bloodGroup').value, $('#bloodLocation').value); return }
+        if (e.target.id === 'ambulanceSearchForm') { e.preventDefault(); searchAmbulances($('#ambulanceLocation').value); return }
+      });
+    })();
+  </script>
+</body>
+
+</html>
