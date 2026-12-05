@@ -37,3 +37,34 @@
       <div class="privacy-note">এটি শুধু ফ্রন্টএন্ড ডেমো। OTP, বাস্তব লগইন, AI ইঞ্জিন, সার্ভার বা পেমেন্ট সংযুক্ত নয়। বাস্তব রোগীর রিপোর্ট আপলোড করবেন না।</div><div class="login-foot">© ২০২৬ Bijoy Sheba AI · Raozan Upazila Pilot</div>
     </div>
   </div>
+  </section>
+<div id="appView" class="hidden">
+  <header class="site-header"><div class="header-inner"><a class="brand" href="#" id="homeBrand"><span class="brand-mark">✚</span><span class="brand-copy"><strong>Bijoy Sheba AI</strong><small>রাউজান পাইলট · বিশেষজ্ঞ চিকিৎসা</small></span></a><div class="header-actions"><button class="header-btn" id="notificationsButton" type="button">🔔 <span id="notificationCount"></span></button><div class="user-chip"><span class="avatar" id="userAvatar">র</span><span id="userName">রহিম</span><span id="userRole">রোগী</span></div><button class="header-btn" id="logoutButton" type="button">বের হন</button></div></div></header>
+  <div class="app-layout"><aside class="side-nav" id="sideNav"></aside><main class="content" id="mainContent" tabindex="-1"></main></div><nav class="bottom-nav" id="bottomNav" aria-label="মোবাইল মেনু"></nav>
+  <footer class="site-footer"><div><strong>Bijoy Sheba AI</strong><p>রাউজানের মানুষের কাছে বিশেষজ্ঞ চিকিৎসার সহজ সংযোগ।</p></div><div>হ্যাকাথন প্রোটোটাইপ · ২০২৬</div></footer>
+</div>
+<div class="modal-backdrop hidden" id="modalBackdrop"><section class="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose" type="button">×</button><div id="modalContent"></div></section></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const money=n=>'৳'+Number(n||0).toLocaleString('bn-BD');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shortTime=()=>new Date().toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'});
+const fmtDate=d=>d?new Date(d+'T12:00:00').toLocaleDateString('bn-BD'):'তারিখ নির্ধারিত নয়';
+const state={role:'patient',user:null,route:'dashboard',activeFilter:'সব',selectedAppointmentId:'a1',uploadedDocs:[],notifications:[],prescriptions:[],notes:{},aiPatientDone:false,aiReviewed:{},registeredPatients:[{id:'p-demo-1',name:'মোঃ রহিম',phone:'01700000000',district:'চট্টগ্রাম',upazila:'রাউজান',village:'নমুনা গ্রাম',age:'৪০',consent:true,assisted:true}],
+ doctors:[
+  {id:'d1',name:'ডা. নুসরাত জাহান (নমুনা)',specialty:'মেডিসিন',degree:'এমবিবিএস, এমডি (নমুনা)',fee:500,time:'সন্ধ্যা ৬টা – রাত ৯টা',mode:'ভয়েস / ভিডিও / সহায়তা কেন্দ্র',symbol:'ন'},
+  {id:'d2',name:'ডা. মাহমুদুল হাসান (নমুনা)',specialty:'শিশু',degree:'এমবিবিএস, ডি-সিএইচ (নমুনা)',fee:400,time:'বিকেল ৪টা – রাত ৮টা',mode:'ভয়েস / ভিডিও',symbol:'ম'},
+  {id:'d3',name:'ডা. ফারহানা ইসলাম (নমুনা)',specialty:'হৃদরোগ',degree:'এমবিবিএস, এমডি (নমুনা)',fee:700,time:'সকাল ১০টা – দুপুর ১টা',mode:'ভিডিও / সহায়তা কেন্দ্র',symbol:'ফ'},
+  {id:'d4',name:'ডা. আরিফুল করিম (নমুনা)',specialty:'চর্ম',degree:'এমবিবিএস, ডিডিভি (নমুনা)',fee:450,time:'বিকেল ৫টা – রাত ৯টা',mode:'ভয়েস / ভিডিও',symbol:'আ'}
+ ],
+ appointments:[
+  {id:'a1',serial:1,patient:'রহিমা খাতুন (নমুনা)',patientId:'p-sample-1',phone:'নমুনা নম্বর',doctor:'ডা. নুসরাত জাহান (নমুনা)',doctorId:'d1',specialty:'মেডিসিন',date:'আজ',time:'১০:৩০',fee:500,status:'consulting',reason:'আগের প্রেসক্রিপশন সম্পর্কে আলোচনা',docs:[{name:'আগের প্রেসক্রিপশন.pdf',kind:'PDF',size:'নমুনা'}],pathway:'assisted',district:'চট্টগ্রাম',upazila:'রাউজান',demo:true},
+  {id:'a2',serial:2,patient:'মোঃ জাহিদ (নমুনা)',patientId:'p-sample-2',phone:'নমুনা নম্বর',doctor:'ডা. নুসরাত জাহান (নমুনা)',doctorId:'d1',specialty:'মেডিসিন',date:'আজ',time:'১০:৪৫',fee:500,status:'waiting',reason:'নমুনা রোগীর উদ্বেগ',docs:[{name:'রক্ত পরীক্ষার রিপোর্ট.jpg',kind:'ছবি',size:'নমুনা'}],pathway:'direct',district:'চট্টগ্রাম',upazila:'রাউজান',demo:true},
+  {id:'a3',serial:3,patient:'সালমা আক্তার (নমুনা)',patientId:'p-sample-3',phone:'নমুনা নম্বর',doctor:'ডা. নুসরাত জাহান (নমুনা)',doctorId:'d1',specialty:'মেডিসিন',date:'আজ',time:'১১:০০',fee:500,status:'waiting',reason:'নমুনা ফলো-আপ',docs:[],pathway:'assisted',district:'চট্টগ্রাম',upazila:'রাউজান',demo:true}
+ ],
+ donors:[{id:'b1',name:'মোঃ সোহেল (নমুনা)',group:'A+',area:'রাউজান',distance:'নমুনা নিকটবর্তী',last:'নমুনা তথ্য',available:true},{id:'b2',name:'নুসরাত আক্তার (নমুনা)',group:'O+',area:'রাউজান',distance:'নমুনা নিকটবর্তী',last:'নমুনা তথ্য',available:true},{id:'b3',name:'রায়হান উদ্দিন (নমুনা)',group:'B+',area:'রাউজান',distance:'নমুনা নিকটবর্তী',last:'নমুনা তথ্য',available:true},{id:'b4',name:'মেহেদী হাসান (নমুনা)',group:'AB+',area:'রাউজান',distance:'নমুনা নিকটবর্তী',last:'নমুনা তথ্য',available:true}],
+ ambulances:[{id:'am1',name:'রাউজান অ্যাম্বুলেন্স সার্ভিস (নমুনা)',area:'রাউজান',rate:1200,unit:'নমুনা প্রাথমিক ভাড়া',phone:'01XXXXXXXXX',type:'সাধারণ অ্যাম্বুলেন্স',available:true},{id:'am2',name:'রাউজান জরুরি পরিবহন (নমুনা)',area:'রাউজান',rate:1500,unit:'নমুনা প্রাথমিক ভাড়া',phone:'01XXXXXXXXX',type:'অক্সিজেন সুবিধাসহ (নমুনা)',available:true}],
+ pharmacies:[{name:'ওআরএস (ORS)',pharmacy:'নমুনা ফার্মেসি ১',area:'রাউজান',price:10,stock:'নমুনা স্টক — যাচাই প্রয়োজন'},{name:'প্যারাসিটামল ৫০০ মি.গ্রা.',pharmacy:'নমুনা ফার্মেসি ২',area:'রাউজান',price:2,stock:'নমুনা স্টক — যাচাই প্রয়োজন'},{name:'থার্মোমিটার',pharmacy:'নমুনা মেডিসিন কর্নার',area:'রাউজান',price:120,stock:'নমুনা স্টক — যাচাই প্রয়োজন'},{name:'ব্যান্ডেজ',pharmacy:'নমুনা ফার্মেসি ১',area:'রাউজান',price:25,stock:'নমুনা স্টক — যাচাই প্রয়োজন'}]
+};
